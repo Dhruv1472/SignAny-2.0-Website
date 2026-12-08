@@ -20,6 +20,7 @@ import { Route as HashVerificationRouteImport } from './routes/hash-verification
 import { Route as LifecycleRouteImport } from './routes/lifecycle'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SalesforceRouteImport } from './routes/salesforce'
+import { Route as SfUserGuideRouteImport } from './routes/sf-user-guide'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as UserGuideRouteImport } from './routes/user-guide'
 import { Route as VerifyHashRouteImport } from './routes/verifyHash'
@@ -81,6 +82,11 @@ const SalesforceRoute = SalesforceRouteImport.update({
   path: '/salesforce',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SfUserGuideRoute = SfUserGuideRouteImport.update({
+  id: '/sf-user-guide',
+  path: '/sf-user-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   id: '/terms-and-conditions',
   path: '/terms-and-conditions',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/lifecycle': typeof LifecycleRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/salesforce': typeof SalesforceRoute
+  '/sf-user-guide': typeof SfUserGuideRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/user-guide': typeof UserGuideRoute
   '/verifyHash': typeof VerifyHashRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/lifecycle': typeof LifecycleRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/salesforce': typeof SalesforceRoute
+  '/sf-user-guide': typeof SfUserGuideRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/user-guide': typeof UserGuideRoute
   '/verifyHash': typeof VerifyHashRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/lifecycle': typeof LifecycleRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/salesforce': typeof SalesforceRoute
+  '/sf-user-guide': typeof SfUserGuideRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/user-guide': typeof UserGuideRoute
   '/verifyHash': typeof VerifyHashRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/lifecycle'
     | '/privacy-policy'
     | '/salesforce'
+    | '/sf-user-guide'
     | '/terms-and-conditions'
     | '/user-guide'
     | '/verifyHash'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/lifecycle'
     | '/privacy-policy'
     | '/salesforce'
+    | '/sf-user-guide'
     | '/terms-and-conditions'
     | '/user-guide'
     | '/verifyHash'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/lifecycle'
     | '/privacy-policy'
     | '/salesforce'
+    | '/sf-user-guide'
     | '/terms-and-conditions'
     | '/user-guide'
     | '/verifyHash'
@@ -231,6 +243,7 @@ export interface RootRouteChildren {
   LifecycleRoute: typeof LifecycleRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SalesforceRoute: typeof SalesforceRoute
+  SfUserGuideRoute: typeof SfUserGuideRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   UserGuideRoute: typeof UserGuideRoute
   VerifyHashRoute: typeof VerifyHashRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SalesforceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sf-user-guide': {
+      id: '/sf-user-guide'
+      path: '/sf-user-guide'
+      fullPath: '/sf-user-guide'
+      preLoaderRoute: typeof SfUserGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms-and-conditions': {
       id: '/terms-and-conditions'
       path: '/terms-and-conditions'
@@ -367,6 +387,7 @@ const rootRouteChildren: RootRouteChildren = {
   LifecycleRoute: LifecycleRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   SalesforceRoute: SalesforceRoute,
+  SfUserGuideRoute: SfUserGuideRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   UserGuideRoute: UserGuideRoute,
   VerifyHashRoute: VerifyHashRoute,
