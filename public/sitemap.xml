@@ -93,6 +93,14 @@
     <lastmod>2026-09-01</lastmod>
   </url>
 
+  <!-- Salesforce User Guide -->
+  <url>
+    <loc>https://esignany.com/sf-user-guide</loc>
+    <priority>0.7</priority>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+
   <!-- Verify Document Hash -->
   <url>
     <loc>https://esignany.com/verifyHash</loc>

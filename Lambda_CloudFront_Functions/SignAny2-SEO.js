@@ -23,6 +23,8 @@ function handler(event) {
     "/user-guide": "/prerender/userguide.html",
     "/user-guide/index.html": "/prerender/userguide.html",
     "/userguide": "/prerender/userguide.html",
+    "/sf-user-guide": "/prerender/sf-userguide.html",
+    "/sf-user-guide/index.html": "/prerender/sf-userguide.html",
     "/blog": "/prerender/blog.html",
     "/blog/index.html": "/prerender/blog.html",
     "/salesforce": "/prerender/salesforce.html",

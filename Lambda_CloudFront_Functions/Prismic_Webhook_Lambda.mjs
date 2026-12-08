@@ -8,8 +8,9 @@ import * as prismic from "@prismicio/client";
 const s3 = new S3Client({ region: "us-east-1" });
 const cf = new CloudFrontClient({ region: "us-east-1" });
 
-const BUCKET_NAME = "SIGNANY_WEB";
-const CLOUDFRONT_ID = "E1AXP1T67H080B";
+const BUCKET_NAME = "signany2.0-website";
+const SITEMAP_KEY = "sitemap.xml";
+const CLOUDFRONT_ID = "E38S3L94Z7J0R1";
 const SITE_URL = "https://esignany.com";
 const PRISMIC_REPO = "signany20";
 
@@ -22,6 +23,7 @@ const STATIC_PAGES = [
   { url: "/contact-us", priority: "0.7", changefreq: "monthly" },
   { url: "/lifecycle", priority: "0.7", changefreq: "monthly" },
   { url: "/user-guide", priority: "0.7", changefreq: "monthly" },
+  { url: "/sf-user-guide", priority: "0.7", changefreq: "monthly" },
   { url: "/verifyHash", priority: "0.6", changefreq: "monthly" },
   { url: "/features/document-setup", priority: "0.9", changefreq: "monthly" },
   { url: "/features/all-documents", priority: "0.9", changefreq: "monthly" },
@@ -36,6 +38,7 @@ const STATIC_PAGES = [
 
 export async function handler(event) {
   try {
+
     // 1. Extract updated document IDs from Prismic webhook payload
     let updatedDocIds = [];
     if (event?.body) {
@@ -58,7 +61,7 @@ export async function handler(event) {
     try {
       const getObjCmd = new GetObjectCommand({
         Bucket: BUCKET_NAME,
-        Key: "SA-Web/sitemap.xml",
+        Key: SITEMAP_KEY,
       });
       const response = await s3.send(getObjCmd);
       const existingSitemap = await response.Body.transformToString();
@@ -84,9 +87,11 @@ export async function handler(event) {
     const today = new Date().toISOString().split("T")[0];
 
     // 3. Fetch all published blog posts from Prismic
-    const client = prismic.createClient(PRISMIC_REPO);
-    const posts = await client.getAllByType("signany_blogs");
 
+    const client = prismic.createClient(PRISMIC_REPO, {
+      accessToken: PRISMIC_ACCESS_TOKEN,
+    });
+    const posts = await client.getAllByType("signany_blogs", { lang: "*" });
     const blogEntries = posts
       .filter((post) => Boolean(post?.uid))
       .map((post) => {
@@ -134,7 +139,7 @@ export async function handler(event) {
     await s3.send(
       new PutObjectCommand({
         Bucket: BUCKET_NAME,
-        Key: "SA-Web/sitemap.xml",
+        Key: SITEMAP_KEY,
         Body: sitemap,
         ContentType: "application/xml",
         CacheControl: "public, max-age=3600",
